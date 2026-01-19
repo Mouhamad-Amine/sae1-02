@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 2 - Rapport SAE S1.04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1>KDou</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html" class="active">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Mission 2</h1>
+            <p class="subtitle">Exploitation de la base de données avec interface low-code</p>
+        </header>
+
+        <section class="contexte">
+            <h2>Contexte</h2>
+            <div class="content-box">
+                <p>Le projet consiste à exploiter la base de données KDou via une <strong>interface low-code</strong> (type Access ou équivalent) pour interroger les tables et produire des indicateurs pertinents.</p>
+                <p>L'objectif est de démontrer la capacité à formuler des requêtes SQL, interpréter les résultats et illustrer par des captures ou tableaux.</p>
+            </div>
+        </section>
+
+        <section class="indicateur">
+            <h2>Indicateur choisi : Produits américains à bas coût</h2>
+            
+            <article class="content-box">
+                <h3>Énoncé et interprétation</h3>
+                <div class="enonce">
+                    <p><strong>Énoncé :</strong> Lister les produits provenant des États-Unis dont le coût d'achat est inférieur à 25 €, en précisant le nom du produit, son prix, le fournisseur et la ville.</p>
+                </div>
+                
+                <div class="interpretation">
+                    <p><strong>Interprétation :</strong> Cet indicateur permet d'identifier les produits à bas coût provenant d'un marché spécifique (USA), utile pour optimiser les achats et la marge.</p>
+                </div>
+
+                <h3>Code SQL</h3>
+                <div class="code-block">
+SELECT F.NoFour, F.Pays, P.*, P.CoutAchat
+FROM Fournisseur F
+INNER JOIN Produit P ON F.NoFour = P.NoFour
+WHERE F.Pays IN ('USA', 'U.S.A.', 'Etats-Unis')
+  AND P.CoutAchat < 25
+ORDER BY F.NoFour;
+                </div>
+
+                <h3>Résultats</h3>
+                <table>
+                    <caption>Produits américains dont le coût d'achat est inférieur à 25 €</caption>
+                    <thead>
+                        <tr>
+                            <th>N° Fournisseur</th>
+                            <th>Pays</th>
+                            <th>Nom Produit</th>
+                            <th>Coût d'achat (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                            <td>USA</td>
+                            <td>Boysenberry Spread</td>
+                            <td>20,00</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>USA</td>
+                            <td>Northwoods Cranberry Sauce</td>
+                            <td>32,00</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>U.S.A.</td>
+                            <td>Louisiana Fiery Hot Pepper Sauce</td>
+                            <td>16,80</td>
+                        </tr>
+                        <tr>
+                            <td>16</td>
+                            <td>États-Unis</td>
+                            <td>Pavlova</td>
+                            <td>13,90</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="probleme">
+                    <h3>Problème relevé</h3>
+                    <p>Incohérence dans l'écriture du pays : <strong>USA</strong>, <strong>U.S.A.</strong>, <strong>États-Unis</strong></p>
+                    <p>Cette incohérence nécessite l'utilisation de la clause IN avec plusieurs variantes, ce qui complexifie les requêtes et augmente le risque d'erreurs.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="analyse">
+            <h2>Analyse de l'indicateur</h2>
+            <div class="content-box">
+                <h3>Points clés</h3>
+                <ul>
+                    <li>Identification de 4 produits américains à bas coût</li>
+                    <li>Les coûts d'achat varient entre 13,90 € et 32,00 €</li>
+                    <li>3 fournisseurs différents sont concernés</li>
+                    <li>La diversité des noms de pays complique l'analyse</li>
+                </ul>
+
+                <h3>Recommandations</h3>
+                <ul>
+                    <li>Standardiser immédiatement les noms de pays dans la base de données</li>
+                    <li>Mettre en place une table de référence pour les pays</li>
+                    <li>Implémenter des contrôles de saisie pour éviter les variations futures</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="conclusion-mission">
+            <h2>Conclusion Mission 2</h2>
+            <div class="content-box">
+                <p>L'utilisation d'une interface low-code permet d'interroger facilement la base de données et de produire des indicateurs pertinents pour l'entreprise.</p>
+                <p>Cependant, les incohérences dans les données (comme les variations dans l'écriture des pays) compliquent l'exploitation et soulignent l'importance de la normalisation réalisée en Mission 1.</p>
+                <p>Les requêtes SQL permettent d'obtenir des informations précieuses pour l'optimisation des achats et la stratégie commerciale.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Rapport SAE S1.04 - BUT Informatique 1ère année</p>
+        <p>Analyse de la base de données KDou</p>
+    </footer>
+</body>
+</html>

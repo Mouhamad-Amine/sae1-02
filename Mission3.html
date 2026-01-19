@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 3 - Rapport SAE S1.04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1>KDou</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html" class="active">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Mission 3</h1>
+            <p class="subtitle">Analyse approfondie avec le langage SQL</p>
+        </header>
+
+        <section class="contexte">
+            <h2>Contexte</h2>
+            <div class="content-box">
+                <p>L'objectif est d'analyser la nouvelle version de la base KDou avec le langage SQL afin de produire des indicateurs pertinents pour la stratégie de l'entreprise.</p>
+                
+                <h3>Nouvelles fonctionnalités de la base</h3>
+                <ul>
+                    <li>Clients pilotes et réseaux partenaires pour optimiser les livraisons</li>
+                    <li>Table des pays pour gérer la provenance des fournisseurs</li>
+                    <li>Coefficient de marge pour calculer le prix de vente (Prix = Coût d'achat × Coef marge)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="indicateurs">
+            <h2>Indicateurs obligatoires</h2>
+
+            <article class="indicateur-item content-box">
+                <h3>Indicateur 1 : Chiffre d'affaires Desserts et Boissons</h3>
+                
+                <div class="enonce">
+                    <h4>Énoncé</h4>
+                    <p>Calculer le chiffre d'affaires annuel généré par les catégories Desserts et Boissons.</p>
+                </div>
+
+                <div class="interpretation">
+                    <h4>Intérêt</h4>
+                    <p>Permet d'évaluer l'impact des produits sucrés et boissons sur la santé et la stratégie commerciale.</p>
+                </div>
+
+                <h4>Code SQL</h4>
+                <div class="code-block">
+SELECT
+    YEAR(Commande.DateCde) AS Année,
+    ROUND(
+        SUM(
+            (Produit.CoutAchat * DetailCommande.Quantité) * 
+            (1 - DetailCommande.[Remise (%)])
+        ),
+        2
+    ) AS ChiffresAffaires
+FROM
+    Categorie
+    INNER JOIN (
+        Produit
+        INNER JOIN (
+            Commande
+            INNER JOIN DetailCommande 
+                ON Commande.[N° commande] = DetailCommande.[N° commande]
+        ) ON Produit.RefProd = DetailCommande.[Réf produit]
+    ) ON Categorie.CodeCateg = Produit.CodeCateg
+WHERE
+    Categorie.NomCateg IN ('Boissons', 'Desserts')
+    AND Produit.UnitStock > 0
+GROUP BY
+    YEAR(Commande.DateCde);
+                </div>
+
+                <h4>Résultats</h4>
+                <table>
+                    <caption>Chiffre d'affaires annuel Desserts et Boissons</caption>
+                    <thead>
+                        <tr>
+                            <th>Année</th>
+                            <th>Chiffre d'affaires (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2020</td>
+                            <td>79 838,27</td>
+                        </tr>
+                        <tr>
+                            <td>2021</td>
+                            <td>672 808,90</td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>770,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="analyse-resultats">
+                    <p>En 2020, le chiffre d'affaires annuel généré par les catégories desserts et boissons était de 79 838,27 €.</p>
+                    <p>En 2021, une forte augmentation à 672 808,90 € démontre l'importance croissante de ces catégories.</p>
+                    <p>En 2022, une chute drastique à 770 € nécessite une investigation approfondie.</p>
+                </div>
+            </article>
+
+            <article class="indicateur-item content-box">
+                <h3>Indicateur 2 : Produits carnés non commandés</h3>
+                
+                <div class="enonce">
+                    <h4>Énoncé</h4>
+                    <p>Lister le nombre de produits carnés (catégorie Viandes) jamais commandés.</p>
+                </div>
+
+                <h4>Code SQL</h4>
+                <div class="code-block">
+SELECT
+    COUNT(*) AS NombreProduitsCarnésNonCommandés
+FROM
+    Produit AS p
+    INNER JOIN Categorie AS cat ON p.CodeCateg = cat.CodeCateg
+WHERE
+    cat.NomCateg = 'Viandes'
+    AND p.RefProd NOT IN (
+        SELECT DISTINCT dc.[Réf produit]
+        FROM DetailCommande dc
+    );
+                </div>
+
+                <h4>Résultats</h4>
+                <table>
+                    <caption>Produits carnés jamais commandés</caption>
+                    <thead>
+                        <tr>
+                            <th>Nombre de produits carnés non commandés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="analyse-resultats">
+                    <p>Le nombre de produits carnés non commandés est de deux produits.</p>
+                    <p>Ces produits peuvent être peu attractifs ou nécessiter une révision de la gamme.</p>
+                </div>
+            </article>
+
+            <article class="indicateur-item content-box">
+                <h3>Indicateur 3 : Chiffre d'affaires hors UE</h3>
+                
+                <div class="enonce">
+                    <h4>Énoncé</h4>
+                    <p>Calculer le CA total généré par les fournisseurs hors Union Européenne.</p>
+                </div>
+
+                <h4>Code SQL</h4>
+                <div class="code-block">
+SELECT
+    ROUND(
+        Sum(
+            (Produit.CoutAchat * DetailCommande.Quantité) * 
+            (1 - DetailCommande.[Remise (%)])
+        ),
+        2
+    ) AS ChiffresAffaires
+FROM
+    (
+        (
+            DetailCommande
+            INNER JOIN Produit 
+                ON DetailCommande.[Réf Produit] = Produit.RefProd
+        )
+        INNER JOIN Fournisseur ON Produit.NoFour = Fournisseur.NoFour
+    )
+    INNER JOIN Pays ON Fournisseur.NoPays = Pays.NoPays
+WHERE
+    Pays.UE = "Hors";
+                </div>
+
+                <h4>Résultats</h4>
+                <table>
+                    <caption>CA des fournisseurs hors UE</caption>
+                    <thead>
+                        <tr>
+                            <th>Chiffre d'affaires (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1 109 531,48</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="analyse-resultats">
+                    <p>Le chiffre d'affaires total généré par les fournisseurs hors Union Européenne est de 1 109 531,48 €.</p>
+                    <p>Ce montant représente une part importante du CA et signale un risque potentiel lié aux importations et aux variations économiques internationales.</p>
+                </div>
+            </article>
+
+            <article class="indicateur-item content-box">
+                <h3>Indicateur 4 : Clients pilotes vs partenaires</h3>
+                
+                <div class="enonce">
+                    <h4>Énoncé</h4>
+                    <p>Identifier les clients pilotes dont le nombre de commandes est égal à celui de leurs clients partenaires.</p>
+                </div>
+
+                <h4>Code SQL</h4>
+                <div class="code-block">
+SELECT
+    Pilote.CodeCli AS ClientPilote,
+    Pilote.NbCmd AS NbCmdPilote,
+    Partenaire.CodeCli AS ClientPartenaire,
+    Partenaire.NbCmd AS NbCmdPartenaire
+FROM
+    (
+        SELECT
+            Clientele.CodeCli,
+            COUNT(Commande.[N° commande]) AS NbCmd
+        FROM
+            Clientele
+            INNER JOIN Commande ON Clientele.CodeCli = Commande.CodeCli
+        WHERE
+            Clientele.CodeCliPart IS NULL
+        GROUP BY
+            Clientele.CodeCli
+    ) AS Pilote
+    INNER JOIN (
+        SELECT
+            Clientele.CodeCli,
+            COUNT(Commande.[N° commande]) AS NbCmd
+        FROM
+            Clientele
+            INNER JOIN Commande ON Clientele.CodeCli = Commande.CodeCli
+        WHERE
+            Clientele.CodeCliPart IS NOT NULL
+        GROUP BY
+            Clientele.CodeCli
+    ) AS Partenaire ON Pilote.NbCmd = Partenaire.NbCmd;
+                </div>
+
+                <h4>Résultats</h4>
+                <table>
+                    <caption>Clients pilotes et partenaires avec nombre de commandes égal</caption>
+                    <thead>
+                        <tr>
+                            <th>Client Pilote</th>
+                            <th>Nb Cmd Pilote</th>
+                            <th>Client Partenaire</th>
+                            <th>Nb Cmd Partenaire</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>MAKOU</td>
+                            <td>16</td>
+                            <td>COMMI</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>JERMO</td>
+                            <td>16</td>
+                            <td>COMMI</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>GOUTA</td>
+                            <td>16</td>
+                            <td>COMMI</td>
+                            <td>16</td>
+                        </tr>
+                        <tr>
+                            <td>SOLIS</td>
+                            <td>13</td>
+                            <td>HOTLA</td>
+                            <td>13</td>
+                        </tr>
+                        <tr>
+                            <td>LUCRE</td>
+                            <td>17</td>
+                            <td>ISAEP</td>
+                            <td>17</td>
+                        </tr>
+                        <tr>
+                            <td>NOSGK</td>
+                            <td>17</td>
+                            <td>ISAEP</td>
+                            <td>17</td>
+                        </tr>
+                        <tr>
+                            <td>CLOAM</td>
+                            <td>3</td>
+                            <td>MALEF</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="analyse-resultats">
+                    <p>Les clients pilotes dont le nombre de commandes est égal à celui de leurs clients partenaires sont : MAKOU, JERMO, GOUTA, SOLIS, LUCRE, NOSGK et CLOAM.</p>
+                    <p>Cela permet d'identifier des relations clients équilibrées et de mieux comprendre la dynamique des réseaux partenaires.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="conclusion-mission">
+            <h2>Conclusion Mission 3</h2>
+            <div class="content-box">
+                <p>L'analyse des données de la nouvelle base KDou a permis de produire plusieurs indicateurs stratégiques :</p>
+                <ul>
+                    <li>Les Desserts et Boissons génèrent un chiffre d'affaires significatif, surtout en 2021, ce qui souligne l'importance de ces catégories dans la stratégie commerciale et leur impact potentiel sur la santé.</li>
+                    <li>Deux produits carnés n'ont jamais été commandés, indiquant des références peu attractives ou à revoir dans la gamme.</li>
+                    <li>Une part importante du chiffre d'affaires provient de fournisseurs hors UE (1 109 531,48 €), signalant un risque potentiel lié aux importations et aux variations économiques internationales.</li>
+                    <li>Les clients pilotes et partenaires ayant un nombre égal de commandes permettent d'identifier des relations clients équilibrées et de mieux comprendre la dynamique des réseaux partenaires.</li>
+                </ul>
+                <p>Ces indicateurs offrent une base solide pour ajuster la stratégie commerciale, optimiser la gestion des stocks, sécuriser les approvisionnements et mieux cibler les clients selon leurs comportements d'achat.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Rapport SAE S1.04 - BUT Informatique 1ère année</p>
+        <p>Analyse de la base de données KDou</p>
+    </footer>
+</body>
+</html>

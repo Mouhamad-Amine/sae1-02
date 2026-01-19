@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission 1 - Rapport SAE S1.04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1>KDou</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html" class="active">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Mission 1</h1>
+            <p class="subtitle">Étude préliminaire des données</p>
+        </header>
+
+        <section class="contexte">
+            <h2>Contexte</h2>
+            <div class="content-box">
+                <p>La première mission consistait à prendre en main les données fournies par KDou dans un classeur Excel contenant les tables : <strong>Fournisseur</strong>, <strong>Produit</strong>, <strong>Catégorie</strong>, <strong>Clientèle</strong>, <strong>Commande</strong> et <strong>Détail Commande</strong>.</p>
+                <p>L'objectif était d'identifier les clés primaires, candidates et étrangères, explorer les données et repérer des incohérences.</p>
+            </div>
+        </section>
+
+        <section class="bilan">
+            <h2>Bilan structuré sur l'étude des données</h2>
+            
+            <article class="content-box">
+                <h3>Prise en main des tables et des clés</h3>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Table</th>
+                            <th>Clé Primaire</th>
+                            <th>Clés Candidates</th>
+                            <th>Clés Étrangères</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Fournisseur</td>
+                            <td>N° fournisseur</td>
+                            <td>Contact, Téléphone</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Produit</td>
+                            <td>Réf produit</td>
+                            <td>Nom produit</td>
+                            <td>N° fournisseur, Code catégorie</td>
+                        </tr>
+                        <tr>
+                            <td>Catégorie</td>
+                            <td>Code catégorie</td>
+                            <td>Nom catégorie</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Clientèle</td>
+                            <td>Code client</td>
+                            <td>Contact</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>Commande</td>
+                            <td>N° commande</td>
+                            <td>-</td>
+                            <td>Code client</td>
+                        </tr>
+                        <tr>
+                            <td>Détail commande</td>
+                            <td>N° commande, Réf produit</td>
+                            <td>-</td>
+                            <td>N° commande, Réf produit</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Exemples de requêtes et résultats</h3>
+                
+                <div class="requetes-examples">
+                    <h4>Clients par localisation</h4>
+                    <ul>
+                        <li><strong>Clients parisiens :</strong> 5 sociétés (Chez Bouxou, ChefFamilla, Une petite faim, Le Gourmet, La Parisienne)</li>
+                        <li><strong>Clients bisontins :</strong> 2 sociétés (Le clos bisontin, Chez Kév)</li>
+                        <li><strong>Clients en Île-de-France :</strong> 7 sociétés</li>
+                    </ul>
+
+                    <h4>Fournisseurs</h4>
+                    <ul>
+                        <li><strong>Fournisseurs européens :</strong> 19</li>
+                        <li><strong>Pays hors UE :</strong> 7 (Australie, Brésil, Canada, USA, Royaume-Uni, Singapour, Japon)</li>
+                    </ul>
+
+                    <h4>Produits et clients spécifiques</h4>
+                    <ul>
+                        <li><strong>Produits coût d'achat 100-250 € :</strong> Thüringer Rostbratwurst, Dea Surströmming, Côte de Blaye, Bratislava Vodka</li>
+                        <li><strong>Clients sans commandes :</strong> Deage, Kevin, Macho, Maipa</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section class="problemes">
+            <h2>Problèmes détectés</h2>
+            
+            <div class="probleme">
+                <h3>Codes clients mal saisis</h3>
+                <p>Exemple : FOLK0 au lieu de FOLKO</p>
+            </div>
+
+            <div class="probleme">
+                <h3>Incohérence dans l'écriture des pays</h3>
+                <p>Le même pays est écrit de plusieurs manières : USA, U.S.A., États-Unis</p>
+            </div>
+
+            <div class="probleme">
+                <h3>Orthographe incohérente des villes</h3>
+                <p>Problème d'orthographe pour "Besançon"</p>
+            </div>
+
+            <div class="probleme">
+                <h3>Erreurs de codes postaux</h3>
+                <p>Exemple : Le Gourmet a le code postal 76001 au lieu de 75001</p>
+            </div>
+
+            <div class="probleme">
+                <h3>Ponctuation et accents incohérents</h3>
+                <p>Variations dans l'utilisation de la ponctuation et des accents</p>
+            </div>
+        </section>
+
+        <section class="perspectives">
+            <h2>Perspectives d'amélioration</h2>
+            
+            <article class="content-box">
+                <h3>Normalisation des données</h3>
+                <ul>
+                    <li>Créer un lexique standard pour les noms de pays et villes</li>
+                    <li>Vérifier et corriger les codes postaux</li>
+                    <li>Uniformiser la langue utilisée</li>
+                    <li>Supprimer la ponctuation inutile</li>
+                </ul>
+
+                <h3>Contrôles automatiques</h3>
+                <ul>
+                    <li>Mettre en place des contraintes d'intégrité (FOREIGN KEY, CHECK)</li>
+                    <li>Utiliser des listes déroulantes pour les pays et villes</li>
+                    <li>Implémenter des validations de format pour les codes</li>
+                </ul>
+
+                <h3>Qualité des données</h3>
+                <ul>
+                    <li>Vérifier systématiquement les codes clients</li>
+                    <li>Détecter et éliminer les doublons</li>
+                    <li>Mettre en place des processus de vérification réguliers</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="conclusion-mission">
+            <h2>Conclusion Mission 1</h2>
+            <div class="content-box">
+                <p>Cette mission a permis de comprendre la structure relationnelle des données et d'identifier des incohérences qui nuisent à la fiabilité des analyses.</p>
+                <p><strong>Une normalisation stricte et des contrôles automatiques sont indispensables</strong> pour garantir la qualité et l'exploitabilité des données de l'entreprise KDou.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Rapport SAE S1.04 - BUT Informatique 1ère année</p>
+        <p>Analyse de la base de données KDou</p>
+    </footer>
+</body>
+</html>

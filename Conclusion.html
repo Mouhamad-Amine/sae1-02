@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conclusion - Rapport SAE S1.04</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1>KDou</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="mission1.html">Mission 1</a></li>
+            <li><a href="mission2.html">Mission 2</a></li>
+            <li><a href="mission3.html">Mission 3</a></li>
+            <li><a href="conclusion.html" class="active">Conclusion</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Conclusion</h1>
+            <p class="subtitle">Bilan et recommandations</p>
+        </header>
+
+        <section class="conclusion-kdou">
+            <h2>Conclusion pour l'entreprise KDou</h2>
+            
+            <article class="content-box">
+                <h3>Synthèse de l'analyse des données</h3>
+                <p>L'analyse approfondie de la base de données KDou a révélé des informations stratégiques cruciales pour l'entreprise, tout en mettant en lumière des problématiques importantes concernant la qualité et la cohérence des données.</p>
+
+                <h3>Points forts identifiés</h3>
+                <ul>
+                    <li><strong>Diversité des fournisseurs :</strong> 19 fournisseurs européens et 7 pays hors UE offrent une large gamme de produits</li>
+                    <li><strong>Performance des Desserts et Boissons :</strong> CA significatif de 672 808,90 € en 2021, démontrant le potentiel de ces catégories</li>
+                    <li><strong>Réseau de distribution :</strong> Système de clients pilotes et partenaires permettant une optimisation des livraisons</li>
+                </ul>
+
+                <h3>Problématiques détectées</h3>
+                <ul>
+                    <li><strong>Qualité des données :</strong> Incohérences dans l'écriture des pays, codes postaux erronés, codes clients mal saisis</li>
+                    <li><strong>Produits non vendus :</strong> 2 produits carnés jamais commandés et 4 clients sans aucune commande</li>
+                    <li><strong>Dépendance aux importations :</strong> CA hors UE de 1 109 531,48 € expose l'entreprise aux variations économiques internationales</li>
+                    <li><strong>Chute de CA inexpliquée :</strong> Baisse drastique du CA Desserts/Boissons en 2022 (770 €)</li>
+                </ul>
+
+                <h3>Recommandations stratégiques</h3>
+                
+                <div class="recommandations">
+                    <div class="solution">
+                        <h4>1. Normalisation immédiate des données</h4>
+                        <ul>
+                            <li>Créer une table de référence pour les pays avec codes ISO</li>
+                            <li>Implémenter des contraintes d'intégrité (FOREIGN KEY, CHECK)</li>
+                            <li>Mettre en place des listes déroulantes pour éviter les erreurs de saisie</li>
+                            <li>Nettoyer les données existantes selon un lexique standardisé</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution">
+                        <h4>2. Optimisation de la gamme produits</h4>
+                        <ul>
+                            <li>Analyser les raisons de la non-commande des 2 produits carnés</li>
+                            <li>Revoir le positionnement prix ou retirer ces références</li>
+                            <li>Relancer les clients inactifs (Deage, Kevin, Macho, Maipa)</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution">
+                        <h4>3. Diversification géographique</h4>
+                        <ul>
+                            <li>Réduire la dépendance aux fournisseurs hors UE</li>
+                            <li>Développer des partenariats européens pour sécuriser l'approvisionnement</li>
+                            <li>Analyser l'impact des variations de change sur la rentabilité</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution">
+                        <h4>4. Investigation sur la chute de 2022</h4>
+                        <ul>
+                            <li>Vérifier l'intégrité des données 2022</li>
+                            <li>Analyser les causes de la baisse du CA Desserts/Boissons</li>
+                            <li>Mettre en place des alertes automatiques sur les variations importantes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Impact attendu</h3>
+                <p>La mise en œuvre de ces recommandations permettra à KDou de :</p>
+                <ul>
+                    <li>Améliorer la fiabilité de ses analyses et décisions stratégiques</li>
+                    <li>Optimiser sa rentabilité en se concentrant sur les produits performants</li>
+                    <li>Réduire les risques liés aux importations internationales</li>
+                    <li>Renforcer la relation client grâce à une meilleure connaissance des comportements d'achat</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="conclusion-outils">
+            <h2>Conclusion sur les outils utilisés</h2>
+            
+            <article class="content-box">
+                <h3>Excel : Exploration et prise en main</h3>
+                
+                <div class="outil-analyse">
+                    <h4>Avantages</h4>
+                    <ul>
+                        <li>Interface intuitive et familière pour la découverte des données</li>
+                        <li>Facilité de visualisation rapide des tables</li>
+                        <li>Fonctions de tri et de filtrage pratiques pour l'exploration initiale</li>
+                        <li>Idéal pour les petites bases de données et analyses ponctuelles</li>
+                    </ul>
+
+                    <h4>Limitations</h4>
+                    <ul>
+                        <li>Difficultés à maintenir l'intégrité référentielle entre les tables</li>
+                        <li>Risques de doublons et d'erreurs de saisie</li>
+                        <li>Pas de contrôles automatiques sur la cohérence des données</li>
+                        <li>Performance limitée avec de gros volumes de données</li>
+                    </ul>
+                </div>
+
+                <h3>Access QBE (Query By Example)</h3>
+                
+                <div class="outil-analyse">
+                    <h4>Avantages</h4>
+                    <ul>
+                        <li>Interface visuelle facilitant la création de requêtes sans coder</li>
+                        <li>Apprentissage rapide du concept de jointures</li>
+                        <li>Génération automatique du code SQL correspondant</li>
+                        <li>Parfait pour prototyper rapidement des requêtes</li>
+                    </ul>
+
+                    <h4>Limitations</h4>
+                    <ul>
+                        <li>Requêtes complexes difficiles à gérer en mode visuel</li>
+                        <li>Moins de flexibilité que le SQL pur pour les calculs avancés</li>
+                        <li>Interface parfois moins intuitive pour les sous-requêtes</li>
+                    </ul>
+                </div>
+
+                <h3>SQL (Structured Query Language)</h3>
+                
+                <div class="outil-analyse">
+                    <h4>Avantages</h4>
+                    <ul>
+                        <li>Langage standard et universel pour interroger les bases de données</li>
+                        <li>Grande flexibilité et puissance pour les requêtes complexes</li>
+                        <li>Précision et contrôle total sur les données extraites</li>
+                        <li>Réutilisabilité et documentation du code</li>
+                        <li>Indispensable pour l'automatisation et les traitements en masse</li>
+                    </ul>
+
+                    <h4>Courbe d'apprentissage</h4>
+                    <ul>
+                        <li>Syntaxe à maîtriser progressivement</li>
+                        <li>Nécessite de comprendre la logique des jointures et sous-requêtes</li>
+                        <li>Attention particulière aux performances (index, optimisation)</li>
+                    </ul>
+                </div>
+
+                <h3>Progression pédagogique de la SAE</h3>
+                <p>Cette SAE nous a permis de progresser de manière cohérente :</p>
+                <ol>
+                    <li><strong>Mission 1 avec Excel :</strong> Découverte et compréhension de la structure des données</li>
+                    <li><strong>Mission 2 avec Access QBE :</strong> Transition vers les requêtes avec une interface low-code</li>
+                    <li><strong>Mission 3 avec SQL :</strong> Maîtrise du langage pour des analyses avancées</li>
+                </ol>
+
+                <h3>Compétences acquises</h3>
+                <ul>
+                    <li>Conception et compréhension de bases de données relationnelles</li>
+                    <li>Identification des clés primaires, candidates et étrangères</li>
+                    <li>Rédaction de requêtes SQL complexes (jointures, agrégations, sous-requêtes)</li>
+                    <li>Analyse critique de la qualité des données</li>
+                    <li>Production d'indicateurs pertinents pour la prise de décision</li>
+                    <li>Communication des résultats de manière claire et structurée</li>
+                </ul>
+
+                <h3>Bilan personnel</h3>
+                <p>Cette SAE S1.04 nous a permis de comprendre l'importance cruciale de la qualité des données dans un système d'information. Les incohérences identifiées montrent que même une petite erreur de saisie peut compliquer considérablement l'exploitation des données.</p>
+                <p>L'utilisation progressive d'Excel, Access QBE et SQL nous a donné une vision complète des outils disponibles pour l'analyse de données, chacun ayant sa place selon le contexte et les besoins.</p>
+                <p>Nous avons également développé notre capacité à produire des indicateurs business pertinents et à formuler des recommandations stratégiques basées sur l'analyse des données.</p>
+            </article>
+        </section>
+
+        <section class="perspectives">
+            <h2>Perspectives futures</h2>
+            <div class="content-box">
+                <p>Pour aller plus loin, l'entreprise KDou pourrait :</p>
+                <ul>
+                    <li>Migrer vers un SGBD plus robuste (PostgreSQL, MySQL) pour gérer des volumes plus importants</li>
+                    <li>Mettre en place des tableaux de bord interactifs (Power BI, Tableau) pour le suivi en temps réel</li>
+                    <li>Automatiser la génération de rapports périodiques</li>
+                    <li>Implémenter un système de Business Intelligence complet</li>
+                    <li>Développer des analyses prédictives pour anticiper les tendances</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Rapport SAE S1.04 - BUT Informatique 1ère année</p>
+        <p>Analyse de la base de données KDou</p>
+    </footer>
+</body>
+</html>
